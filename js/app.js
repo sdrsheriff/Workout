@@ -21,7 +21,48 @@ function progress() {
 function exKey(day, ex) {
     return day + '__' + ex;
 }
+function getLastPerformance(exerciseName) {
 
+    const history =
+        DB.history || [];
+
+    for (
+        let i = history.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const workout =
+            history[i];
+
+        if (!workout.exercises) {
+            continue;
+        }
+
+        const exercise =
+            workout.exercises.find(
+                e =>
+                e.exerciseName ===
+                exerciseName
+            );
+
+        if (exercise) {
+
+            return {
+
+                date:
+                    workout.date,
+
+                ...exercise
+
+            };
+
+        }
+
+    }
+
+    return null;
+}
 function render() {
 
     const day = daySelect.value;
@@ -38,7 +79,10 @@ function render() {
         const saved =
             DB.current[
                 exKey(day, ex)
-            ] || {
+            ] const lastPerformance =
+    getLastPerformance(
+        ex
+    );|| {
 
                 tempo: '3110',
 
@@ -87,7 +131,39 @@ function render() {
 
                 <div class="last-performance">
 
-                    Last Performance: bientôt
+                    <div class="last-performance">
+
+    ${
+    lastPerformance
+
+        ?
+
+        `
+        <strong>
+            Last Performance
+        </strong>
+
+        <br>
+
+        ${lastPerformance.date}
+
+        <br>
+
+        Tempo :
+        ${lastPerformance.tempo}
+
+        <br>
+
+        Rest :
+        ${lastPerformance.rest}
+        `
+
+        :
+
+        `Last Performance: No History`
+    }
+
+</div>
 
                 </div>
 
