@@ -76,33 +76,35 @@ function render() {
 
     PROGRAMS[day].forEach(ex => {
 
-        const saved =
-            DB.current[
-                exKey(day, ex)
-            ] const lastPerformance =
+     const saved =
+    DB.current[
+        exKey(day, ex)
+    ] || {
+
+        tempo: '3110',
+
+        rest: '120',
+
+        sets: [
+            {
+                reps: '',
+                weight: '',
+                rpe: ''
+            }
+        ],
+
+        comments: '',
+
+        difficulty: '',
+
+        pain: ''
+
+    };
+
+const lastPerformance =
     getLastPerformance(
         ex
-    );|| {
-
-                tempo: '3110',
-
-                rest: '120',
-
-                sets: [
-                    {
-                        reps: '',
-                        weight: '',
-                        rpe: ''
-                    }
-                ],
-
-                comments: '',
-
-                difficulty: '',
-
-                pain: ''
-
-            };
+    );
 
         const div =
             document.createElement(
