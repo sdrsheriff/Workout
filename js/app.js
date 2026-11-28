@@ -189,7 +189,7 @@ function render() {
         `;
 
         root.appendChild(div);
-        if (lastPerformance) {
+ if (lastPerformance) {
 
     const container =
         div.querySelector(
@@ -198,7 +198,7 @@ function render() {
 
     container.innerHTML =
 
-        'Last Performance<br><br>' +
+        '<strong>Last Performance</strong><br><br>' +
 
         lastPerformance.date +
 
