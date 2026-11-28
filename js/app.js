@@ -23,6 +23,49 @@ function exKey(day, ex) {
     return day + '__' + ex;
 
 }
+function getLastPerformance(exerciseName) {
+
+    const history =
+        DB.history || [];
+
+    for (
+        let i = history.length - 1;
+        i >= 0;
+        i--
+    ) {
+
+        const workout =
+            history[i];
+
+        if (!workout.exercises) {
+            continue;
+        }
+
+        const exercise =
+            workout.exercises.find(
+                e =>
+                e.exerciseName ===
+                exerciseName
+            );
+
+        if (exercise) {
+
+            return {
+
+                date:
+                    workout.date,
+
+                ...exercise
+
+            };
+
+        }
+
+    }
+
+    return null;
+
+}
 
 function render() {
 
@@ -61,6 +104,10 @@ function render() {
                 pain: ''
 
             };
+        const lastPerformance =
+    getLastPerformance(
+        ex
+    );
 
         const div =
             document.createElement(
@@ -142,6 +189,32 @@ function render() {
         `;
 
         root.appendChild(div);
+        if (lastPerformance) {
+
+    const container =
+        div.querySelector(
+            '.last-performance'
+        );
+
+    container.innerHTML =
+
+        'Last Performance<br><br>' +
+
+        lastPerformance.date +
+
+        '<br><br>' +
+
+        'Tempo : ' +
+
+        lastPerformance.tempo +
+
+        '<br>' +
+
+        'Rest : ' +
+
+        lastPerformance.rest;
+
+}
 
         const setsDiv =
             div.querySelector(
